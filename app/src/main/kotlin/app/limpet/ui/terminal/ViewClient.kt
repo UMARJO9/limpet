@@ -16,7 +16,7 @@ import com.termux.view.TerminalViewClient
  *
  * @param onTextSizeStep called with +1 or -1 when a pinch asks for a bigger or smaller font
  * @param onEmulatorSet called when the view got the emulator of a session
- * @param onRestartRequested called when Enter is pressed after the shell of the session exited
+ * @param onFinishedSessionEnter called with the session when Enter is pressed after its shell exited
  * @param modifiers sticky Ctrl and Alt of the extra keys row
  */
 class ViewClient(
@@ -24,7 +24,7 @@ class ViewClient(
     private val modifiers: ModifierKeys,
     private val onTextSizeStep: (step: Int) -> Unit,
     private val onEmulatorSet: () -> Unit,
-    private val onRestartRequested: () -> Unit,
+    private val onFinishedSessionEnter: (TerminalSession) -> Unit,
 ) : TerminalViewClient {
 
     override fun onScale(scale: Float): Float {
@@ -83,7 +83,7 @@ class ViewClient(
     /** The session prints "[Process completed - press Enter]" when its shell exits. */
     private fun restartIfFinished(session: TerminalSession?): Boolean {
         if (session == null || session.isRunning) return false
-        onRestartRequested()
+        onFinishedSessionEnter(session)
         return true
     }
 

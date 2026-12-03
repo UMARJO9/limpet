@@ -77,7 +77,7 @@ fun TerminalScreen(sessions: SessionManager, modifier: Modifier = Modifier) {
                                     setTextSize(textSizePx(textSizeSp))
                                 },
                                 onEmulatorSet = { syncBackgroundWithEmulator() },
-                                onRestartRequested = { sessions.restartCurrent() },
+                                onFinishedSessionEnter = { sessions.dismissFinished(it) },
                             ),
                         )
                         setTextSize(textSizePx(textSizeSp))

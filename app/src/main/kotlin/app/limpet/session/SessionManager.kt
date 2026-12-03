@@ -45,8 +45,22 @@ class SessionManager(context: Context) {
         publish()
     }
 
-    /** Replaces the current session with a new shell, for example after the old one exited. */
-    fun restartCurrent(): TerminalSession {
+    /**
+     * Called when the user confirms that the shell of [session] exited: closes it and shows a
+     * neighbouring session, or starts a new shell if it was the only session.
+     */
+    fun dismissFinished(session: TerminalSession) {
+        if (list.size > 1) {
+            session.finishIfRunning()
+            list.remove(session)
+            publish()
+        } else {
+            restartCurrent()
+        }
+    }
+
+    /** Replaces the current session with a new shell. */
+    private fun restartCurrent(): TerminalSession {
         list.current?.let { old ->
             old.finishIfRunning()
             list.remove(old)
