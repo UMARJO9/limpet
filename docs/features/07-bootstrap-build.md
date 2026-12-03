@@ -22,7 +22,7 @@ archives for Android 10+ for apk packaging system»: при нём в архив
 ## Шаги
 Каждый шаг — один коммит (в репозитории, указанном в скобках). После шага всё собирается.
 
-- [ ] 1. (форк) `TERMUX_APP__PACKAGE_NAME="app.limpet"` в `scripts/properties.sh` и аудит остальных
+- [x] 1. (форк) `TERMUX_APP__PACKAGE_NAME="app.limpet"` в `scripts/properties.sh` и аудит остальных
   упоминаний `com.termux` в `scripts/` — проверка: `scripts/properties.sh` проходит свои проверки
   путей, `TERMUX__PREFIX` = `/data/data/app.limpet/files/usr`
 - [ ] 2. (форк) Workflow «Limpet bootstrap»: по запуску вручную и по push в `dev` собирает
@@ -37,3 +37,11 @@ archives for Android 10+ for apk packaging system»: при нём в архив
 - Локально Docker нет, сборка — только в GitHub Actions (решение владельца).
 - Сборка из исходников идёт долго; лимит одного запуска Actions — 6 часов. Если не уложимся —
   разбить на шаги (сначала пакеты, потом архив) с кэшем.
+- Шаг 1: `TERMUX__PREFIX` = `/data/data/app.limpet/files/usr` (31 символ при лимите 90), проверки
+  путей в `properties.sh` проходят. Остальные `com.termux` в `scripts/` оставлены намеренно:
+  `TERMUX_REPO_*` описывает официальный репозиторий Termux (по нему сборка понимает, что наш префикс
+  другой, и не берёт готовые пакеты Termux), `TERMUX_API_APP__*`/`TERMUX_AM_APP__*` — отдельные
+  приложения Termux, `CGCT_*` — glibc-окружение вне bootstrap. `TERMUX_APP__NAMESPACE` (Java-namespace
+  приложения Termux для утилит вроде `termux-open`) — вопрос этапа 5.
+- Форк: `dev` — основная ветка, `master` защищён (PR, без force-push), git-хуки как в Limpet. Три
+  скопированные из upstream ветки `dev/*` удалены в форке, чтобы создать `dev` (решение владельца).
