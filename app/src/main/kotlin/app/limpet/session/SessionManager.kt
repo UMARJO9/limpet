@@ -20,6 +20,9 @@ class SessionManager(context: Context) {
 
     private val list = SessionList<TerminalSession>()
 
+    /** Called with the number of sessions whenever sessions are added or removed. */
+    var onCountChanged: ((Int) -> Unit)? = null
+
     /** All sessions in tab order. */
     var sessions: List<TerminalSession> by mutableStateOf(emptyList())
         private set
@@ -76,8 +79,10 @@ class SessionManager(context: Context) {
     }
 
     private fun publish() {
+        val countChanged = sessions.size != list.size
         sessions = list.toList()
         current = list.current
+        if (countChanged) onCountChanged?.invoke(list.size)
     }
 
     private fun newSession(): TerminalSession {

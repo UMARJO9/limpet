@@ -38,6 +38,7 @@ class TerminalService : Service() {
     override fun onCreate() {
         super.onCreate()
         sessions = SessionManager(this)
+        sessions.onCountChanged = { count -> updateNotification(count) }
         createNotificationChannel()
         startInForeground()
     }
@@ -49,12 +50,15 @@ class TerminalService : Service() {
     }
 
     override fun onDestroy() {
+        sessions.onCountChanged = null
         sessions.finishAll()
         super.onDestroy()
     }
 
     /** Ends all sessions, removes the notification and stops the service. */
     private fun exit() {
+        // The notification goes away with the service; do not update it on the way out.
+        sessions.onCountChanged = null
         sessions.finishAll()
         onExit?.invoke()
         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -64,7 +68,7 @@ class TerminalService : Service() {
     override fun onBind(intent: Intent): IBinder = binder
 
     private fun startInForeground() {
-        val notification = buildNotification()
+        val notification = buildNotification(sessions.sessions.size)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         } else {
@@ -83,7 +87,17 @@ class TerminalService : Service() {
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    private fun buildNotification(): Notification {
+    private fun updateNotification(sessionCount: Int) {
+        getSystemService(NotificationManager::class.java)
+            .notify(NOTIFICATION_ID, buildNotification(sessionCount))
+    }
+
+    private fun buildNotification(sessionCount: Int): Notification {
+        val text = if (sessionCount == 0) {
+            getString(R.string.notification_terminal_running)
+        } else {
+            resources.getQuantityString(R.plurals.notification_sessions_running, sessionCount, sessionCount)
+        }
         val openTerminal = PendingIntent.getActivity(
             this,
             0,
@@ -104,7 +118,7 @@ class TerminalService : Service() {
         return Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText(getString(R.string.notification_session_running))
+            .setContentText(text)
             .setContentIntent(openTerminal)
             .addAction(exitAction)
             .setOngoing(true)

@@ -2,7 +2,11 @@
 <resources>
     <string name="app_name">Limpet</string>
     <string name="notification_channel_sessions">Terminal sessions</string>
-    <string name="notification_session_running">Terminal session is running</string>
+    <string name="notification_terminal_running">Terminal is running</string>
+    <plurals name="notification_sessions_running">
+        <item quantity="one">%1$d session running</item>
+        <item quantity="other">%1$d sessions running</item>
+    </plurals>
     <string name="notification_action_exit">Exit</string>
     <string name="session_tab_description">Session %1$d</string>
     <string name="session_new">New session</string>
