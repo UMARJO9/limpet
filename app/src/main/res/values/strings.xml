@@ -4,4 +4,6 @@
     <string name="notification_channel_sessions">Terminal sessions</string>
     <string name="notification_session_running">Terminal session is running</string>
     <string name="notification_action_exit">Exit</string>
+    <string name="session_tab_description">Session %1$d</string>
+    <string name="session_new">New session</string>
 </resources>

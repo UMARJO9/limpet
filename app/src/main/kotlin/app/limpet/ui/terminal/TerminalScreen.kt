@@ -33,7 +33,10 @@ private const val DEFAULT_TEXT_SIZE_SP = 12
 private const val MIN_TEXT_SIZE_SP = 6
 private const val MAX_TEXT_SIZE_SP = 42
 
-/** Full-screen terminal showing the current session of [sessions], with the extra keys below it. */
+/**
+ * Full-screen terminal showing the current session of [sessions], with session tabs above it and
+ * the extra keys below it.
+ */
 @Composable
 fun TerminalScreen(sessions: SessionManager, modifier: Modifier = Modifier) {
     var textSizeSp by rememberSaveable { mutableIntStateOf(DEFAULT_TEXT_SIZE_SP) }
@@ -48,6 +51,12 @@ fun TerminalScreen(sessions: SessionManager, modifier: Modifier = Modifier) {
             .background(Color.Black),
     ) {
         Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+            SessionTabs(
+                sessions = sessions.sessions,
+                current = sessions.current,
+                onSelect = { sessions.select(it) },
+                onNew = { sessions.create() },
+            )
             AndroidView(
                 modifier = Modifier
                     .fillMaxWidth()
