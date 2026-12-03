@@ -25,7 +25,7 @@ archives for Android 10+ for apk packaging system»: при нём в архив
 - [x] 1. (форк) `TERMUX_APP__PACKAGE_NAME="app.limpet"` в `scripts/properties.sh` и аудит остальных
   упоминаний `com.termux` в `scripts/` — проверка: `scripts/properties.sh` проходит свои проверки
   путей, `TERMUX__PREFIX` = `/data/data/app.limpet/files/usr`
-- [ ] 2. (форк) Workflow «Limpet bootstrap»: по запуску вручную и по push в `dev` собирает
+- [x] 2. (форк) Workflow «Limpet bootstrap»: по запуску вручную и по push в `dev` собирает
   `build-bootstraps.sh --architectures aarch64` в Docker-образе Termux, лог в файл, архив и лог —
   артефакты; workflow upstream в форке отключены — проверка: workflow запускается
 - [ ] 3. (форк) Довести сборку до зелёной: разобрать ошибки по логу, минимальные исправления — проверка:
@@ -45,3 +45,9 @@ archives for Android 10+ for apk packaging system»: при нём в архив
   приложения Termux для утилит вроде `termux-open`) — вопрос этапа 5.
 - Форк: `dev` — основная ветка, `master` защищён (PR, без force-push), git-хуки как в Limpet. Три
   скопированные из upstream ветки `dev/*` удалены в форке, чтобы создать `dev` (решение владельца).
+- Шаг 2: workflow `.github/workflows/limpet_bootstrap.yml` в форке (коммит `f469ed1`). Образ
+  сборщика собирается из `scripts/Dockerfile`: опубликованный образ Termux настроен на префикс
+  `com.termux` (`setup-ubuntu.sh` создаёт каталоги по `TERMUX__PREFIX` при сборке образа). Все 11
+  workflow upstream в форке отключены через API — без проверки репозитория `codeql`,
+  `package_updates`, `golang_validation`, `zig_validation` запускались бы в форке. Первый запуск:
+  https://github.com/UMARJO9/termux-packages/actions/runs/47090871311
