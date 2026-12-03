@@ -39,6 +39,14 @@ android {
     buildFeatures {
         compose = true
     }
+
+    lint {
+        // targetSdk is 28 on purpose until stage 3, and the app is not published on Google Play
+        // before then. Remove this line when targetSdk is raised in stage 3.
+        disable += "ExpiredTargetSdkVersion"
+        // arm64-v8a only for now (docs/decisions/0003-min-android.md).
+        disable += "ChromeOsAbiSupport"
+    }
 }
 
 dependencies {
