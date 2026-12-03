@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Limpet</string>
+    <string name="notification_channel_sessions">Terminal sessions</string>
+    <string name="notification_session_running">Terminal session is running</string>
 </resources>
