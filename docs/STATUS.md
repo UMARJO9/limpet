@@ -18,8 +18,8 @@
 Критерий: `ls /system/bin` работает, сессия переживает поворот экрана и уход в фон.
 - [x] Gradle-проект: Kotlin, Compose, Material 3, один модуль app (`docs/features/01-gradle-skeleton.md`, проверено на Android 17)
 - [x] Перенести terminal-emulator, terminal-view и JNI `termux.c` (`docs/features/02-terminal-libraries.md`)
-- [ ] TerminalView в Compose через AndroidView
-- [ ] TerminalSession с `/system/bin/sh`, TerminalSessionClient, TerminalViewClient
+- [x] TerminalView в Compose через AndroidView (`docs/features/03-first-shell-session.md`)
+- [x] TerminalSession с `/system/bin/sh`, TerminalSessionClient, TerminalViewClient (поворот экрана сессия переживает)
 - [ ] Foreground-сервис, держащий сессии
 - [ ] Экранная клавиатура и ряд Esc/Ctrl/Tab/стрелки
 - [ ] Несколько сессий и переключение
