@@ -9,11 +9,11 @@ import com.termux.terminal.TerminalSessionClient
 
 /** What the terminal screen needs to hear from a session. Called on the main thread. */
 interface SessionUiListener {
-    /** Screen content changed: redraw. */
-    fun onScreenChanged()
+    /** Screen content of [session] changed: redraw if it is shown. */
+    fun onScreenChanged(session: TerminalSession)
 
-    /** The terminal palette changed, for example through an escape sequence. */
-    fun onColorsChanged()
+    /** The terminal palette of [session] changed, for example through an escape sequence. */
+    fun onColorsChanged(session: TerminalSession)
 
     /** The shell process of [session] exited. */
     fun onSessionFinished(session: TerminalSession)
@@ -23,7 +23,7 @@ interface SessionUiListener {
 }
 
 /**
- * Receives callbacks from terminal sessions. It outlives activities, so the screen connects
+ * Receives callbacks from all terminal sessions. It outlives activities, so the screen connects
  * through [uiListener] and must clear it when it goes away.
  */
 class SessionClient(context: Context) : TerminalSessionClient {
@@ -33,7 +33,7 @@ class SessionClient(context: Context) : TerminalSessionClient {
     var uiListener: SessionUiListener? = null
 
     override fun onTextChanged(changedSession: TerminalSession) {
-        uiListener?.onScreenChanged()
+        uiListener?.onScreenChanged(changedSession)
     }
 
     override fun onTitleChanged(changedSession: TerminalSession) = Unit
@@ -57,7 +57,7 @@ class SessionClient(context: Context) : TerminalSessionClient {
     override fun onBell(session: TerminalSession) = Unit
 
     override fun onColorsChanged(session: TerminalSession) {
-        uiListener?.onColorsChanged()
+        uiListener?.onColorsChanged(session)
     }
 
     override fun onTerminalCursorStateChange(state: Boolean) {

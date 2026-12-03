@@ -14,7 +14,7 @@ import android.os.Build
 import android.os.IBinder
 import app.limpet.MainActivity
 import app.limpet.R
-import app.limpet.session.SessionHolder
+import app.limpet.session.SessionManager
 
 /**
  * Foreground service that owns the terminal sessions and keeps the app process alive while the
@@ -29,7 +29,7 @@ class TerminalService : Service() {
 
     private val binder = LocalBinder()
 
-    lateinit var sessions: SessionHolder
+    lateinit var sessions: SessionManager
         private set
 
     /** Called when the user exits from the notification; the screen closes itself. */
@@ -37,7 +37,7 @@ class TerminalService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        sessions = SessionHolder(this)
+        sessions = SessionManager(this)
         createNotificationChannel()
         startInForeground()
     }

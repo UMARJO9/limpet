@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import app.limpet.session.SessionHolder
+import app.limpet.session.SessionManager
 import app.limpet.session.SessionUiListener
 import app.limpet.ui.keys.ExtraKey
 import app.limpet.ui.keys.ExtraKeysBar
@@ -33,9 +33,9 @@ private const val DEFAULT_TEXT_SIZE_SP = 12
 private const val MIN_TEXT_SIZE_SP = 6
 private const val MAX_TEXT_SIZE_SP = 42
 
-/** Full-screen terminal showing the current session of [holder], with the extra keys below it. */
+/** Full-screen terminal showing the current session of [sessions], with the extra keys below it. */
 @Composable
-fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
+fun TerminalScreen(sessions: SessionManager, modifier: Modifier = Modifier) {
     var textSizeSp by rememberSaveable { mutableIntStateOf(DEFAULT_TEXT_SIZE_SP) }
     val density = LocalDensity.current
     fun textSizePx(sizeSp: Int): Int = with(density) { sizeSp.sp.roundToPx() }
@@ -68,18 +68,23 @@ fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
                                     setTextSize(textSizePx(textSizeSp))
                                 },
                                 onEmulatorSet = { syncBackgroundWithEmulator() },
-                                onRestartRequested = { attachSession(holder.restart()) },
+                                onRestartRequested = { sessions.restartCurrent() },
                             ),
                         )
                         setTextSize(textSizePx(textSizeSp))
-                        holder.client.uiListener = ViewUpdater(this)
-                        attachSession(holder.currentOrNew())
+                        sessions.client.uiListener = ViewUpdater(this)
+                        attachSession(sessions.currentOrNew())
                         requestFocus()
                         terminalView.value = this
                     }
                 },
+                // Follows the current session: switching sessions attaches the new one.
+                update = { view ->
+                    val current = sessions.current
+                    if (current != null && view.currentSession !== current) view.attachSession(current)
+                },
                 onRelease = {
-                    holder.client.uiListener = null
+                    sessions.client.uiListener = null
                     terminalView.value = null
                 },
             )
@@ -120,16 +125,23 @@ private fun TerminalView.syncBackgroundWithEmulator() {
     setBackgroundColor(colors[TextStyle.COLOR_INDEX_BACKGROUND])
 }
 
-/** Forwards session events to the view. */
+/** Forwards events of the shown session to the view; other sessions update in the background. */
 private class ViewUpdater(private val view: TerminalView) : SessionUiListener {
-    override fun onScreenChanged() = view.onScreenUpdated()
+    private fun isShown(session: TerminalSession) = session === view.currentSession
 
-    override fun onColorsChanged() {
+    override fun onScreenChanged(session: TerminalSession) {
+        if (isShown(session)) view.onScreenUpdated()
+    }
+
+    override fun onColorsChanged(session: TerminalSession) {
+        if (!isShown(session)) return
         view.syncBackgroundWithEmulator()
         view.onScreenUpdated()
     }
 
-    override fun onSessionFinished(session: TerminalSession) = view.onScreenUpdated()
+    override fun onSessionFinished(session: TerminalSession) {
+        if (isShown(session)) view.onScreenUpdated()
+    }
 
     override fun onCursorStateChanged(visible: Boolean) {
         view.setTerminalCursorBlinkerState(visible, true)

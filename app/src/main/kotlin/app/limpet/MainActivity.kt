@@ -20,7 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import app.limpet.service.TerminalService
-import app.limpet.session.SessionHolder
+import app.limpet.session.SessionManager
 import app.limpet.ui.terminal.TerminalScreen
 import app.limpet.ui.theme.LimpetTheme
 import androidx.compose.ui.graphics.Color as ComposeColor
@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
     private val closeOnExit: () -> Unit = { finishAndRemoveTask() }
 
     /** Sessions of the bound [TerminalService]; null until the binding is up. */
-    private var sessions by mutableStateOf<SessionHolder?>(null)
+    private var sessions by mutableStateOf<SessionManager?>(null)
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
