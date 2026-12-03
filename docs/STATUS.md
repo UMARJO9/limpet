@@ -23,7 +23,7 @@
 - [x] TerminalView в Compose через AndroidView (`docs/features/03-first-shell-session.md`)
 - [x] TerminalSession с `/system/bin/sh`, TerminalSessionClient, TerminalViewClient (поворот экрана сессия переживает)
 - [x] Foreground-сервис, держащий сессии (`docs/features/04-session-service.md`; сессия переживает уход в фон и `am kill`)
-- [ ] Экранная клавиатура и ряд Esc/Ctrl/Tab/стрелки
+- [x] Экранная клавиатура и ряд Esc/Ctrl/Tab/стрелки (`docs/features/05-extra-keys.md`)
 - [ ] Несколько сессий и переключение
 
 ## 2. Свой bootstrap (targetSdk 28)
