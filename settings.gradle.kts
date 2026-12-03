@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 rootProject.name = "Limpet"
 
 include(":app")
+include(":terminal-emulator")

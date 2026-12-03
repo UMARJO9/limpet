@@ -18,7 +18,7 @@ termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не �
 ## Шаги
 Каждый шаг — один коммит. После шага проект собирается и ничего не сломано.
 
-- [ ] 1. Модуль `:terminal-emulator`: исходники, JNI `termux.c` + `Android.mk` и unit-тесты как
+- [x] 1. Модуль `:terminal-emulator`: исходники, JNI `termux.c` + `Android.mk` и unit-тесты как
   есть; свой `build.gradle.kts` (только arm64, NDK 30); текст Apache-2.0 и пометка об источнике;
   запись в `docs/UPSTREAM.md` — проверка: `./gradlew :terminal-emulator:assembleDebug
   :terminal-emulator:testDebugUnitTest`, в AAR есть `libtermux.so` для arm64-v8a
