@@ -45,6 +45,13 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
+
+    lint {
+        // Warnings inherited from upstream are kept in the baseline, so lint only reports new ones.
+        baseline = file("lint-baseline.xml")
+        // arm64-v8a only for now (docs/decisions/0003-min-android.md).
+        disable += "ChromeOsAbiSupport"
+    }
 }
 
 dependencies {

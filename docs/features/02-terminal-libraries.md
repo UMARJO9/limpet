@@ -1,7 +1,7 @@
 # Фича: перенос terminal-emulator и terminal-view
 
 - Этап: 1 (каркас терминала)
-- Статус: в работе
+- Статус: готово
 - Ветка: dev
 
 ## Цель
@@ -27,7 +27,7 @@ termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не �
   `./gradlew :terminal-view:assembleDebug`
 - [x] 3. Приложение зависит от `:terminal-view` — проверка: `./gradlew assembleDebug`, в APK есть
   `lib/arm64-v8a/libtermux.so`; приложение ставится и запускается на телефоне
-- [ ] 4. lint по всему проекту: для перенесённых модулей — baseline с текущими замечаниями
+- [x] 4. lint по всему проекту: для перенесённых модулей — baseline с текущими замечаниями
   upstream, чтобы ловить только новые — проверка: `./gradlew lint testDebugUnitTest` проходит
 
 ## Заметки
@@ -37,3 +37,6 @@ termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не �
   адаптации TerminalView под Compose, не при переносе.
 - Шаг 3 проверен на Galaxy S948B (Android 17): APK с `lib/arm64-v8a/libtermux.so` ставится,
   процесс стартует, падений нет. Экран был заблокирован, поэтому без скриншота; UI не менялся.
+- lint baseline: `terminal-emulator` — 2 (`DiscouragedPrivateApi`, `DefaultLocale`),
+  `terminal-view` — 23 (`ObsoleteSdkInt` ×22 — проверки версий ниже minSdk 30, `UseRequiresApi`).
+  `DiscouragedPrivateApi` и `DefaultLocale` разобрать при адаптации библиотек.
