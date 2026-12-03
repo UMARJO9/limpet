@@ -22,7 +22,7 @@
 - [x] 1. Окружение shell: `ShellEnvironment` собирает аргументы и переменные (`HOME` и `TMPDIR` от
   `filesDir`/`cacheDir`, `TERM`, `LANG`, системные `PATH`, `ANDROID_*`) — проверка: unit-тесты
   `./gradlew testDebugUnitTest`
-- [ ] 2. Клиент сессии и держатель: `SessionClient` (логи, буфер обмена, уведомление View об
+- [x] 2. Клиент сессии и держатель: `SessionClient` (логи, буфер обмена, уведомление View об
   изменениях) и `SessionHolder` в `LimpetApplication` — проверка: `./gradlew assembleDebug`
 - [ ] 3. Экран терминала: `TerminalScreen` с `AndroidView(TerminalView)`, `TerminalViewClient`
   (клавиатура по касанию, масштаб жестом), отступы под системные панели и клавиатуру; заглушка
