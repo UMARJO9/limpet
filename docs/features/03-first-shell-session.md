@@ -24,12 +24,23 @@
   `./gradlew testDebugUnitTest`
 - [x] 2. Клиент сессии и держатель: `SessionClient` (логи, буфер обмена, уведомление View об
   изменениях) и `SessionHolder` в `LimpetApplication` — проверка: `./gradlew assembleDebug`
-- [ ] 3. Экран терминала: `TerminalScreen` с `AndroidView(TerminalView)`, `TerminalViewClient`
+- [x] 3. Экран терминала: `TerminalScreen` с `AndroidView(TerminalView)`, `TerminalViewClient`
   (клавиатура по касанию, масштаб жестом), отступы под системные панели и клавиатуру; заглушка
-  убрана — проверка на телефоне: виден prompt, `ls /system/bin` работает
+  убрана — проверка на телефоне: виден prompt, команды из `/system/bin` запускаются
 - [ ] 4. Перезапуск после выхода: Enter после `[Process completed]` запускает новый shell —
   проверка на телефоне: `exit`, Enter, снова prompt
 - [ ] 5. Поворот экрана: сессия и её вывод сохраняются — проверка на телефоне: вывести текст,
   повернуть экран, текст на месте и shell тот же (`echo $$` до и после)
 
 ## Заметки
+- **`ls /system/bin` на Android 17 даёт `Permission denied`.** SELinux не даёт домену
+  `untrusted_app_27` читать содержимое каталога `/system/bin`; запуск программ оттуда и
+  `ls -l /system/bin/sh` работают, `ls /system` тоже. Критерий этапа 1 «`ls /system/bin` работает»
+  на новых Android невыполним в буквальном виде — предложено заменить его на «команды из
+  `/system/bin` запускаются» (решает владелец).
+- Фон терминала: рендерер Termux не рисует клетки с фоном по умолчанию, поэтому фон View
+  берётся из палитры эмулятора (при создании эмулятора и при смене цветов). Так же делает Termux.
+- Ввод с клавиатуры (аппаратной или через `adb input`) выводит Android из touch mode, и система
+  рисует поверх View в фокусе серую подсветку фокуса — отключено `defaultFocusHighlightEnabled`.
+- Проверено на Galaxy S948B (Android 17): prompt `/system/bin/sh` в `files/home`, `HOME` и `TERM`
+  верные, клавиатура открывается по касанию, терминал ужимается над ней.

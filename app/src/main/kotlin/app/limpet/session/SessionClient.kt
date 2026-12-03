@@ -9,8 +9,11 @@ import com.termux.terminal.TerminalSessionClient
 
 /** What the terminal screen needs to hear from a session. Called on the main thread. */
 interface SessionUiListener {
-    /** Screen content or colors changed: redraw. */
+    /** Screen content changed: redraw. */
     fun onScreenChanged()
+
+    /** The terminal palette changed, for example through an escape sequence. */
+    fun onColorsChanged()
 
     /** The shell process of [session] exited. */
     fun onSessionFinished(session: TerminalSession)
@@ -54,7 +57,7 @@ class SessionClient(context: Context) : TerminalSessionClient {
     override fun onBell(session: TerminalSession) = Unit
 
     override fun onColorsChanged(session: TerminalSession) {
-        uiListener?.onScreenChanged()
+        uiListener?.onColorsChanged()
     }
 
     override fun onTerminalCursorStateChange(state: Boolean) {
