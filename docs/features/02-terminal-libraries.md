@@ -1,0 +1,35 @@
+# Фича: перенос terminal-emulator и terminal-view
+
+- Этап: 1 (каркас терминала)
+- Статус: в работе
+- Ветка: dev
+
+## Цель
+Библиотеки терминала из termux-app лежат в репозитории как два Gradle-модуля и собираются вместе
+с приложением: `:terminal-emulator` (эмулятор VT, сессия, JNI `termux.c` для PTY и запуска
+процессов) и `:terminal-view` (Android View, которая рисует терминал). Unit-тесты эмулятора из
+upstream проходят. Приложение зависит от `:terminal-view`, но пока ничего из неё не показывает —
+это следующая фича.
+
+Источник: termux/termux-app, коммит `8629e632fcb95da272221be327db653fb24befe9` (2026-09-26).
+Лицензия библиотек — Apache-2.0 (основаны на Terminal Emulator for Android, см. `LICENSE.md`
+termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не переименовываются.
+
+## Шаги
+Каждый шаг — один коммит. После шага проект собирается и ничего не сломано.
+
+- [ ] 1. Модуль `:terminal-emulator`: исходники, JNI `termux.c` + `Android.mk` и unit-тесты как
+  есть; свой `build.gradle.kts` (только arm64, NDK 30); текст Apache-2.0 и пометка об источнике;
+  запись в `docs/UPSTREAM.md` — проверка: `./gradlew :terminal-emulator:assembleDebug
+  :terminal-emulator:testDebugUnitTest`, в AAR есть `libtermux.so` для arm64-v8a
+- [ ] 2. Модуль `:terminal-view`: исходники и ресурсы как есть; свой `build.gradle.kts`; текст
+  Apache-2.0 и пометка об источнике; запись в `docs/UPSTREAM.md` — проверка:
+  `./gradlew :terminal-view:assembleDebug`
+- [ ] 3. Приложение зависит от `:terminal-view` — проверка: `./gradlew assembleDebug`, в APK есть
+  `lib/arm64-v8a/libtermux.so`; приложение ставится и запускается на телефоне
+- [ ] 4. lint по всему проекту: для перенесённых модулей — baseline с текущими замечаниями
+  upstream, чтобы ловить только новые — проверка: `./gradlew lint testDebugUnitTest` проходит
+
+## Заметки
+- NDK `30.0.16248370` нужно поставить в SDK: `sdkmanager "ndk;30.0.16248370"`.
+- Сборка JNI остаётся на ndk-build (`Android.mk`), как в upstream.
