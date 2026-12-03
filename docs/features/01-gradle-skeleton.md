@@ -16,7 +16,7 @@
 
 - [x] 1. Gradle wrapper, `settings.gradle.kts`, корневой `build.gradle.kts`, `gradle.properties`,
   каталог версий `gradle/libs.versions.toml` — проверка: `./gradlew help` проходит
-- [ ] 2. Модуль `app`: Android-приложение `app.limpet` (minSdk 30, targetSdk 28, arm64-v8a),
+- [x] 2. Модуль `app`: Android-приложение `app.limpet` (minSdk 30, targetSdk 28, arm64-v8a),
   манифест и пустая Activity без Compose — проверка: `./gradlew assembleDebug` даёт APK
 - [ ] 3. Jetpack Compose и Material 3: тема Limpet (светлая/тёмная, dynamic color) и экран-заглушка —
   проверка: `assembleDebug`; если подключён телефон — `adb install` и экран открывается
@@ -29,4 +29,6 @@
 - Локально: JDK — Android Studio JBR 21, Android SDK — `%LOCALAPPDATA%\Android\Sdk`. Путь к SDK
   передаётся через `ANDROID_HOME`, `local.properties` не создаётся и не коммитится.
 - GitHub Actions (сборка на каждый push) — отдельная фича, по решению владельца.
+- AGP предупреждает «minSdkVersion (30) is greater than targetSdkVersion (28)» — это ожидаемо до
+  этапа 3. Флаг подавления не ставим: он экспериментальный и сам выдаёт предупреждение.
 - NDK для этой фичи не нужен; он понадобится при переносе JNI `termux.c`.
