@@ -24,3 +24,4 @@ rootProject.name = "Limpet"
 
 include(":app")
 include(":terminal-emulator")
+include(":terminal-view")

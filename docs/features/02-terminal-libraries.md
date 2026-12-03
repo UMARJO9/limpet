@@ -22,7 +22,7 @@ termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не �
   есть; свой `build.gradle.kts` (только arm64, NDK 30); текст Apache-2.0 и пометка об источнике;
   запись в `docs/UPSTREAM.md` — проверка: `./gradlew :terminal-emulator:assembleDebug
   :terminal-emulator:testDebugUnitTest`, в AAR есть `libtermux.so` для arm64-v8a
-- [ ] 2. Модуль `:terminal-view`: исходники и ресурсы как есть; свой `build.gradle.kts`; текст
+- [x] 2. Модуль `:terminal-view`: исходники и ресурсы как есть; свой `build.gradle.kts`; текст
   Apache-2.0 и пометка об источнике; запись в `docs/UPSTREAM.md` — проверка:
   `./gradlew :terminal-view:assembleDebug`
 - [ ] 3. Приложение зависит от `:terminal-view` — проверка: `./gradlew assembleDebug`, в APK есть
@@ -33,3 +33,5 @@ termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не �
 ## Заметки
 - NDK `30.0.16248370` нужно поставить в SDK: `sdkmanager "ndk;30.0.16248370"`.
 - Сборка JNI остаётся на ndk-build (`Android.mk`), как в upstream.
+- javac: `TerminalView.java` использует устаревшие API Android (как в upstream). Разобрать при
+  адаптации TerminalView под Compose, не при переносе.
