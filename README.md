@@ -58,6 +58,8 @@ Build instructions will be added together with the first code in phase 1.
 
 It is too early for code contributions. Ideas, use cases and feedback on the roadmap are welcome in the issue tracker.
 
+Development happens on the `dev` branch; open pull requests against `dev`. The `main` branch is updated only through pull requests from `dev`.
+
 ## License
 
 [GPL-3.0-only](LICENSE), the same license as the Termux app, so that code can be shared in both directions. The bundled terminal libraries stay under Apache 2.0.
