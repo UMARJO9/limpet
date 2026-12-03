@@ -27,15 +27,24 @@ import androidx.compose.ui.graphics.Color as ComposeColor
 
 class MainActivity : ComponentActivity() {
 
+    private var service: TerminalService? = null
+
+    /** Closes this screen when the user exits from the notification. */
+    private val closeOnExit: () -> Unit = { finishAndRemoveTask() }
+
     /** Sessions of the bound [TerminalService]; null until the binding is up. */
     private var sessions by mutableStateOf<SessionHolder?>(null)
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
-            sessions = (binder as TerminalService.LocalBinder).service.sessions
+            val service = (binder as TerminalService.LocalBinder).service
+            service.onExit = closeOnExit
+            this@MainActivity.service = service
+            sessions = service.sessions
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
+            service = null
             sessions = null
         }
     }
@@ -64,6 +73,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        // After a rotation the new activity may already have registered its own callback.
+        service?.let { if (it.onExit === closeOnExit) it.onExit = null }
         unbindService(connection)
         super.onDestroy()
     }

@@ -22,6 +22,12 @@ class SessionHolder(context: Context) {
     /** The current session; starts one with the system shell if there is none yet. */
     fun currentOrNew(): TerminalSession = session ?: newSession().also { session = it }
 
+    /** Ends the shell of the current session, if any, and forgets the session. */
+    fun finishAll() {
+        session?.finishIfRunning()
+        session = null
+    }
+
     /** Replaces the current session with a new shell, for example after the old one exited. */
     fun restart(): TerminalSession {
         session?.finishIfRunning()
