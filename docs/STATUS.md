@@ -15,7 +15,9 @@
 - [ ] Обзор ReTerminal, NeoTTY, Z2Term: что сделано, чего не повторять
 
 ## 1. Каркас терминала
-Критерий: `ls /system/bin` работает, сессия переживает поворот экрана и уход в фон.
+Критерий: команды из `/system/bin` запускаются, сессия переживает поворот экрана и уход в фон.
+(Было «`ls /system/bin` работает»: на Android 17 SELinux запрещает приложениям читать этот
+каталог, см. `docs/features/03-first-shell-session.md`.)
 - [x] Gradle-проект: Kotlin, Compose, Material 3, один модуль app (`docs/features/01-gradle-skeleton.md`, проверено на Android 17)
 - [x] Перенести terminal-emulator, terminal-view и JNI `termux.c` (`docs/features/02-terminal-libraries.md`)
 - [x] TerminalView в Compose через AndroidView (`docs/features/03-first-shell-session.md`)
