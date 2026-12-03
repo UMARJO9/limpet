@@ -5,10 +5,9 @@ import com.termux.terminal.TerminalSession
 import java.io.File
 
 /**
- * Keeps the terminal session of the app process, so it survives activity recreation
- * (screen rotation).
- *
- * Temporary owner: the foreground service takes over the sessions in the next feature.
+ * The terminal session owned by [app.limpet.service.TerminalService]. Lives as long as the
+ * service, so it survives activity recreation (screen rotation) and the app being in the
+ * background.
  */
 class SessionHolder(context: Context) {
 

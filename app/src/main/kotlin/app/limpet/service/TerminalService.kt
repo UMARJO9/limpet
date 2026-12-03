@@ -8,19 +8,32 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.os.Binder
 import android.os.Build
 import android.os.IBinder
 import app.limpet.MainActivity
 import app.limpet.R
+import app.limpet.session.SessionHolder
 
 /**
- * Foreground service that keeps the app process, and with it the terminal sessions, alive while
- * the terminal is not on screen.
+ * Foreground service that owns the terminal sessions and keeps the app process alive while the
+ * terminal is not on screen. The activity binds to it to show its sessions.
  */
 class TerminalService : Service() {
 
+    /** Binder for clients in the same process. */
+    inner class LocalBinder : Binder() {
+        val service: TerminalService get() = this@TerminalService
+    }
+
+    private val binder = LocalBinder()
+
+    lateinit var sessions: SessionHolder
+        private set
+
     override fun onCreate() {
         super.onCreate()
+        sessions = SessionHolder(this)
         createNotificationChannel()
         startInForeground()
     }
@@ -28,7 +41,7 @@ class TerminalService : Service() {
     /** Not restarted by the system after being killed: its sessions would be gone anyway. */
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_NOT_STICKY
 
-    override fun onBind(intent: Intent): IBinder? = null
+    override fun onBind(intent: Intent): IBinder = binder
 
     private fun startInForeground() {
         val notification = buildNotification()
