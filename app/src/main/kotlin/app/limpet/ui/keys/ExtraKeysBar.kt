@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,21 +24,22 @@ import androidx.compose.ui.unit.sp
 
 private val BarBackground = Color(0xFF1C1C1C)
 private val KeyText = Color(0xFFE0E0E0)
-private val KeyTextDisabled = Color(0xFF6E6E6E)
 
 /**
  * Rows of extra keys under the terminal. The keys never take focus, so the terminal keeps the
  * keyboard open.
  *
- * @param togglesEnabled whether Ctrl and Alt can be pressed
+ * @param modifiers state of Ctrl and Alt; the pressed ones are highlighted
  */
 @Composable
 fun ExtraKeysBar(
+    modifiers: ModifierKeys,
     onKey: (ExtraKey) -> Unit,
     modifier: Modifier = Modifier,
     layout: List<List<ExtraKey>> = ExtraKeysLayout.DEFAULT,
-    togglesEnabled: Boolean = false,
 ) {
+    val activeBackground = MaterialTheme.colorScheme.primary
+    val activeText = MaterialTheme.colorScheme.onPrimary
     val view = LocalView.current
     Column(
         modifier = modifier
@@ -51,13 +53,14 @@ fun ExtraKeysBar(
                     .height(40.dp),
             ) {
                 for (key in row) {
-                    val enabled = key !is ExtraKey.Toggle || togglesEnabled
+                    val active = key is ExtraKey.Toggle && modifiers.isActive(key.modifier)
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
+                            .background(if (active) activeBackground else Color.Transparent)
                             .focusProperties { canFocus = false }
-                            .clickable(enabled = enabled) {
+                            .clickable {
                                 view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
                                 onKey(key)
                             },
@@ -65,7 +68,7 @@ fun ExtraKeysBar(
                     ) {
                         Text(
                             text = key.label,
-                            color = if (enabled) KeyText else KeyTextDisabled,
+                            color = if (active) activeText else KeyText,
                             fontFamily = FontFamily.Monospace,
                             fontSize = 14.sp,
                             maxLines = 1,
@@ -80,5 +83,5 @@ fun ExtraKeysBar(
 @Preview
 @Composable
 private fun ExtraKeysBarPreview() {
-    ExtraKeysBar(onKey = {})
+    ExtraKeysBar(modifiers = ModifierKeys().apply { toggle(ModifierKey.CTRL) }, onKey = {})
 }

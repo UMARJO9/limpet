@@ -14,21 +14,21 @@ class ModifierKeys {
     private var ctrl by mutableStateOf(false)
     private var alt by mutableStateOf(false)
 
-    fun isActive(modifier: Modifier): Boolean = when (modifier) {
-        Modifier.CTRL -> ctrl
-        Modifier.ALT -> alt
+    fun isActive(modifier: ModifierKey): Boolean = when (modifier) {
+        ModifierKey.CTRL -> ctrl
+        ModifierKey.ALT -> alt
     }
 
     /** Turns [modifier] on, or off again if it was on. */
-    fun toggle(modifier: Modifier) {
+    fun toggle(modifier: ModifierKey) {
         when (modifier) {
-            Modifier.CTRL -> ctrl = !ctrl
-            Modifier.ALT -> alt = !alt
+            ModifierKey.CTRL -> ctrl = !ctrl
+            ModifierKey.ALT -> alt = !alt
         }
     }
 
     /** Whether [modifier] applies to the key being typed; releases it. */
-    fun consume(modifier: Modifier): Boolean {
+    fun consume(modifier: ModifierKey): Boolean {
         val active = isActive(modifier)
         if (active) toggle(modifier)
         return active

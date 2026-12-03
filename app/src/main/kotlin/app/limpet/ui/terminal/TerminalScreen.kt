@@ -23,6 +23,7 @@ import app.limpet.session.SessionHolder
 import app.limpet.session.SessionUiListener
 import app.limpet.ui.keys.ExtraKey
 import app.limpet.ui.keys.ExtraKeysBar
+import app.limpet.ui.keys.ModifierKeys
 import com.termux.terminal.TerminalSession
 import com.termux.terminal.TextStyle
 import com.termux.view.TerminalView
@@ -39,6 +40,7 @@ fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
     fun textSizePx(sizeSp: Int): Int = with(density) { sizeSp.sp.roundToPx() }
     val terminalView = remember { mutableStateOf<TerminalView?>(null) }
+    val modifiers = remember { ModifierKeys() }
 
     Box(
         modifier = modifier
@@ -60,6 +62,7 @@ fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
                         setTerminalViewClient(
                             ViewClient(
                                 view = this,
+                                modifiers = modifiers,
                                 onTextSizeStep = { step ->
                                     textSizeSp = (textSizeSp + step).coerceIn(MIN_TEXT_SIZE_SP, MAX_TEXT_SIZE_SP)
                                     setTextSize(textSizePx(textSizeSp))
@@ -80,7 +83,16 @@ fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
                     terminalView.value = null
                 },
             )
-            ExtraKeysBar(onKey = { key -> terminalView.value?.sendExtraKey(key) })
+            ExtraKeysBar(
+                modifiers = modifiers,
+                onKey = { key ->
+                    if (key is ExtraKey.Toggle) {
+                        modifiers.toggle(key.modifier)
+                    } else {
+                        terminalView.value?.sendExtraKey(key)
+                    }
+                },
+            )
         }
     }
 }
@@ -94,6 +106,7 @@ private fun TerminalView.sendExtraKey(key: ExtraKey) {
         }
         is ExtraKey.Text ->
             inputCodePoint(TerminalView.KEY_EVENT_SOURCE_VIRTUAL_KEYBOARD, key.char.code, false, false)
+        // Modifiers change state only; the view reads them on the next key.
         is ExtraKey.Toggle -> Unit
     }
 }

@@ -12,51 +12,51 @@ class ModifierKeysTest {
     fun modifiersStartReleased() {
         val keys = ModifierKeys()
 
-        assertFalse(keys.isActive(Modifier.CTRL))
-        assertFalse(keys.isActive(Modifier.ALT))
-        assertFalse(keys.consume(Modifier.CTRL))
+        assertFalse(keys.isActive(ModifierKey.CTRL))
+        assertFalse(keys.isActive(ModifierKey.ALT))
+        assertFalse(keys.consume(ModifierKey.CTRL))
     }
 
     @Test
     fun pressedModifierAppliesOnceThenReleases() {
         val keys = ModifierKeys()
-        keys.toggle(Modifier.CTRL)
+        keys.toggle(ModifierKey.CTRL)
 
-        assertTrue(keys.isActive(Modifier.CTRL))
-        assertTrue(keys.consume(Modifier.CTRL))
-        assertFalse(keys.isActive(Modifier.CTRL))
-        assertFalse(keys.consume(Modifier.CTRL))
+        assertTrue(keys.isActive(ModifierKey.CTRL))
+        assertTrue(keys.consume(ModifierKey.CTRL))
+        assertFalse(keys.isActive(ModifierKey.CTRL))
+        assertFalse(keys.consume(ModifierKey.CTRL))
     }
 
     @Test
     fun pressingTwiceReleases() {
         val keys = ModifierKeys()
-        keys.toggle(Modifier.ALT)
-        keys.toggle(Modifier.ALT)
+        keys.toggle(ModifierKey.ALT)
+        keys.toggle(ModifierKey.ALT)
 
-        assertFalse(keys.consume(Modifier.ALT))
+        assertFalse(keys.consume(ModifierKey.ALT))
     }
 
     @Test
     fun ctrlAndAltAreIndependent() {
         val keys = ModifierKeys()
-        keys.toggle(Modifier.CTRL)
-        keys.toggle(Modifier.ALT)
+        keys.toggle(ModifierKey.CTRL)
+        keys.toggle(ModifierKey.ALT)
 
-        assertTrue(keys.consume(Modifier.ALT))
-        assertTrue(keys.isActive(Modifier.CTRL))
-        assertTrue(keys.consume(Modifier.CTRL))
+        assertTrue(keys.consume(ModifierKey.ALT))
+        assertTrue(keys.isActive(ModifierKey.CTRL))
+        assertTrue(keys.consume(ModifierKey.CTRL))
     }
 
     @Test
     fun clearReleasesBoth() {
         val keys = ModifierKeys()
-        keys.toggle(Modifier.CTRL)
-        keys.toggle(Modifier.ALT)
+        keys.toggle(ModifierKey.CTRL)
+        keys.toggle(ModifierKey.ALT)
         keys.clear()
 
-        assertFalse(keys.isActive(Modifier.CTRL))
-        assertFalse(keys.isActive(Modifier.ALT))
+        assertFalse(keys.isActive(ModifierKey.CTRL))
+        assertFalse(keys.isActive(ModifierKey.ALT))
     }
 }
 
@@ -89,7 +89,7 @@ class ExtraKeysLayoutTest {
     fun hasCtrlAndAltOnce() {
         val toggles = keys.filterIsInstance<ExtraKey.Toggle>().map { it.modifier }
 
-        assertEquals(listOf(Modifier.CTRL, Modifier.ALT), toggles)
+        assertEquals(listOf(ModifierKey.CTRL, ModifierKey.ALT), toggles)
     }
 
     @Test

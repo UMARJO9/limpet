@@ -4,6 +4,8 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.inputmethod.InputMethodManager
+import app.limpet.ui.keys.ModifierKey
+import app.limpet.ui.keys.ModifierKeys
 import com.termux.terminal.TerminalSession
 import com.termux.view.TerminalView
 import com.termux.view.TerminalViewClient
@@ -15,9 +17,11 @@ import com.termux.view.TerminalViewClient
  * @param onTextSizeStep called with +1 or -1 when a pinch asks for a bigger or smaller font
  * @param onEmulatorSet called when the view got the emulator of a session
  * @param onRestartRequested called when Enter is pressed after the shell of the session exited
+ * @param modifiers sticky Ctrl and Alt of the extra keys row
  */
 class ViewClient(
     private val view: TerminalView,
+    private val modifiers: ModifierKeys,
     private val onTextSizeStep: (step: Int) -> Unit,
     private val onEmulatorSet: () -> Unit,
     private val onRestartRequested: () -> Unit,
@@ -63,9 +67,10 @@ class ViewClient(
     /** false: the view starts text selection. */
     override fun onLongPress(event: MotionEvent?): Boolean = false
 
-    override fun readControlKey(): Boolean = false
+    /** The view asks once per typed key; a pressed Ctrl applies to that key and is released. */
+    override fun readControlKey(): Boolean = modifiers.consume(ModifierKey.CTRL)
 
-    override fun readAltKey(): Boolean = false
+    override fun readAltKey(): Boolean = modifiers.consume(ModifierKey.ALT)
 
     override fun readShiftKey(): Boolean = false
 

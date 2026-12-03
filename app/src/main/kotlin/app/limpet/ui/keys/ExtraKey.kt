@@ -3,7 +3,7 @@ package app.limpet.ui.keys
 import android.view.KeyEvent
 
 /** Sticky modifier keys of the extra keys row. */
-enum class Modifier { CTRL, ALT }
+enum class ModifierKey { CTRL, ALT }
 
 /** A key of the extra keys row. */
 sealed interface ExtraKey {
@@ -19,7 +19,7 @@ sealed interface ExtraKey {
     }
 
     /** A sticky modifier that applies to the next key. */
-    data class Toggle(override val label: String, val modifier: Modifier) : ExtraKey
+    data class Toggle(override val label: String, val modifier: ModifierKey) : ExtraKey
 }
 
 /** Default layout: two rows of eight keys. */
@@ -37,8 +37,8 @@ object ExtraKeysLayout {
         ),
         listOf(
             ExtraKey.Code("Tab", KeyEvent.KEYCODE_TAB),
-            ExtraKey.Toggle("Ctrl", Modifier.CTRL),
-            ExtraKey.Toggle("Alt", Modifier.ALT),
+            ExtraKey.Toggle("Ctrl", ModifierKey.CTRL),
+            ExtraKey.Toggle("Alt", ModifierKey.ALT),
             ExtraKey.Text('~'),
             ExtraKey.Code("←", KeyEvent.KEYCODE_DPAD_LEFT),
             ExtraKey.Code("↓", KeyEvent.KEYCODE_DPAD_DOWN),
