@@ -50,6 +50,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":terminal-view"))
+
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

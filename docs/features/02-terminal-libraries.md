@@ -25,7 +25,7 @@ termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не �
 - [x] 2. Модуль `:terminal-view`: исходники и ресурсы как есть; свой `build.gradle.kts`; текст
   Apache-2.0 и пометка об источнике; запись в `docs/UPSTREAM.md` — проверка:
   `./gradlew :terminal-view:assembleDebug`
-- [ ] 3. Приложение зависит от `:terminal-view` — проверка: `./gradlew assembleDebug`, в APK есть
+- [x] 3. Приложение зависит от `:terminal-view` — проверка: `./gradlew assembleDebug`, в APK есть
   `lib/arm64-v8a/libtermux.so`; приложение ставится и запускается на телефоне
 - [ ] 4. lint по всему проекту: для перенесённых модулей — baseline с текущими замечаниями
   upstream, чтобы ловить только новые — проверка: `./gradlew lint testDebugUnitTest` проходит
@@ -35,3 +35,5 @@ termux-app). Java-пакеты `com.termux.terminal` и `com.termux.view` не �
 - Сборка JNI остаётся на ndk-build (`Android.mk`), как в upstream.
 - javac: `TerminalView.java` использует устаревшие API Android (как в upstream). Разобрать при
   адаптации TerminalView под Compose, не при переносе.
+- Шаг 3 проверен на Galaxy S948B (Android 17): APK с `lib/arm64-v8a/libtermux.so` ставится,
+  процесс стартует, падений нет. Экран был заблокирован, поэтому без скриншота; UI не менялся.
