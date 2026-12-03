@@ -14,7 +14,7 @@
 - [ ] GitHub Actions: debug APK на каждый push
 - [ ] Обзор ReTerminal, NeoTTY, Z2Term: что сделано, чего не повторять
 
-## 1. Каркас терминала
+## 1. Каркас терминала (готово, 2026-12-03)
 Критерий: команды из `/system/bin` запускаются, сессия переживает поворот экрана и уход в фон.
 (Было «`ls /system/bin` работает»: на Android 17 SELinux запрещает приложениям читать этот
 каталог, см. `docs/features/03-first-shell-session.md`.)
@@ -24,7 +24,7 @@
 - [x] TerminalSession с `/system/bin/sh`, TerminalSessionClient, TerminalViewClient (поворот экрана сессия переживает)
 - [x] Foreground-сервис, держащий сессии (`docs/features/04-session-service.md`; сессия переживает уход в фон и `am kill`)
 - [x] Экранная клавиатура и ряд Esc/Ctrl/Tab/стрелки (`docs/features/05-extra-keys.md`)
-- [ ] Несколько сессий и переключение
+- [x] Несколько сессий и переключение (`docs/features/06-multiple-sessions.md`)
 
 ## 2. Свой bootstrap (targetSdk 28)
 Критерий: `bash` и `apt --version` запускаются в приложении.
