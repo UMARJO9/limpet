@@ -41,7 +41,7 @@ Prefix: `/data/data/app.limpet/files/usr`
 | Phase | Goal | Status |
 |---|---|---|
 | 0. Foundations | Package name, license, repository, CI | In progress |
-| 1. Terminal skeleton | Compose app with a working `/system/bin/sh` session | Planned |
+| 1. Terminal skeleton | Compose app with a working `/system/bin/sh` session | Done |
 | 2. Bootstrap | Own minimal userland: bash, coreutils, apt | Planned |
 | 3. Modern target SDK | Phase 2 userland working on a current `targetSdk` | Planned |
 | 4. Package repository | CI-built apt repository with the most-used packages | Planned |
@@ -52,7 +52,7 @@ After phase 3 the project gets a go/no-go review: if a usable shell with package
 
 ## Building
 
-The app is an early skeleton: it builds and shows a placeholder screen, but there is no terminal yet.
+The app is an early skeleton: a terminal with the Android system shell (`/system/bin/sh`), several sessions, extra keys and a foreground service. There is no own userland (bash, apt) yet.
 
 Requirements:
 
