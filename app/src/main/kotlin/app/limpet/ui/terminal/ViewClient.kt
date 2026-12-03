@@ -14,11 +14,13 @@ import com.termux.view.TerminalViewClient
  *
  * @param onTextSizeStep called with +1 or -1 when a pinch asks for a bigger or smaller font
  * @param onEmulatorSet called when the view got the emulator of a session
+ * @param onRestartRequested called when Enter is pressed after the shell of the session exited
  */
 class ViewClient(
     private val view: TerminalView,
     private val onTextSizeStep: (step: Int) -> Unit,
     private val onEmulatorSet: () -> Unit,
+    private val onRestartRequested: () -> Unit,
 ) : TerminalViewClient {
 
     override fun onScale(scale: Float): Float {
@@ -50,7 +52,11 @@ class ViewClient(
 
     override fun copyModeChanged(copyMode: Boolean) = Unit
 
-    override fun onKeyDown(keyCode: Int, e: KeyEvent?, session: TerminalSession?): Boolean = false
+    /** Enter as a key event: hardware keyboards and most on-screen keyboards. */
+    override fun onKeyDown(keyCode: Int, e: KeyEvent?, session: TerminalSession?): Boolean {
+        val isEnter = keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
+        return isEnter && restartIfFinished(session)
+    }
 
     override fun onKeyUp(keyCode: Int, e: KeyEvent?): Boolean = false
 
@@ -65,7 +71,16 @@ class ViewClient(
 
     override fun readFnKey(): Boolean = false
 
-    override fun onCodePoint(codePoint: Int, ctrlDown: Boolean, session: TerminalSession?): Boolean = false
+    /** Enter as text: keyboards based on the AOSP one send a line feed, which the view turns into CR. */
+    override fun onCodePoint(codePoint: Int, ctrlDown: Boolean, session: TerminalSession?): Boolean =
+        codePoint == CARRIAGE_RETURN && restartIfFinished(session)
+
+    /** The session prints "[Process completed - press Enter]" when its shell exits. */
+    private fun restartIfFinished(session: TerminalSession?): Boolean {
+        if (session == null || session.isRunning) return false
+        onRestartRequested()
+        return true
+    }
 
     override fun onEmulatorSet() = onEmulatorSet.invoke()
 
@@ -99,5 +114,6 @@ class ViewClient(
 
     private companion object {
         const val TAG = "Limpet"
+        const val CARRIAGE_RETURN = 13
     }
 }

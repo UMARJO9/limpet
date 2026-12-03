@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -29,7 +28,6 @@ private const val MAX_TEXT_SIZE_SP = 42
 /** Full-screen terminal showing the current session of [holder]. */
 @Composable
 fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
-    val session = remember(holder) { holder.currentOrNew() }
     var textSizeSp by rememberSaveable { mutableIntStateOf(DEFAULT_TEXT_SIZE_SP) }
     val density = LocalDensity.current
     fun textSizePx(sizeSp: Int): Int = with(density) { sizeSp.sp.roundToPx() }
@@ -58,11 +56,12 @@ fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
                                 setTextSize(textSizePx(textSizeSp))
                             },
                             onEmulatorSet = { syncBackgroundWithEmulator() },
+                            onRestartRequested = { attachSession(holder.restart()) },
                         ),
                     )
                     setTextSize(textSizePx(textSizeSp))
                     holder.client.uiListener = ViewUpdater(this)
-                    attachSession(session)
+                    attachSession(holder.currentOrNew())
                     requestFocus()
                 }
             },

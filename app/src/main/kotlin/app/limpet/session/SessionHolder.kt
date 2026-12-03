@@ -23,6 +23,12 @@ class SessionHolder(context: Context) {
     /** The current session; starts one with the system shell if there is none yet. */
     fun currentOrNew(): TerminalSession = session ?: newSession().also { session = it }
 
+    /** Replaces the current session with a new shell, for example after the old one exited. */
+    fun restart(): TerminalSession {
+        session?.finishIfRunning()
+        return newSession().also { session = it }
+    }
+
     private fun newSession(): TerminalSession {
         val home = File(appContext.filesDir, "home").apply { mkdirs() }
         val tmp = File(appContext.cacheDir, "tmp").apply { mkdirs() }
