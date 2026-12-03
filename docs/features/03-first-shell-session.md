@@ -19,7 +19,7 @@
 ## Шаги
 Каждый шаг — один коммит. После шага проект собирается и ничего не сломано.
 
-- [ ] 1. Окружение shell: `ShellEnvironment` собирает аргументы и переменные (`HOME` и `TMPDIR` от
+- [x] 1. Окружение shell: `ShellEnvironment` собирает аргументы и переменные (`HOME` и `TMPDIR` от
   `filesDir`/`cacheDir`, `TERM`, `LANG`, системные `PATH`, `ANDROID_*`) — проверка: unit-тесты
   `./gradlew testDebugUnitTest`
 - [ ] 2. Клиент сессии и держатель: `SessionClient` (логи, буфер обмена, уведомление View об
