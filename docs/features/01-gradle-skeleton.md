@@ -5,8 +5,8 @@
 - Ветка: dev
 
 ## Цель
-Пустое Compose-приложение `app.limpet` собирается командой `./gradlew assembleDebug`. Устанавливается на arm64-устройство с Android 11+ и показывает экран
-Material 3. Терминала ещё нет — это следующие фичи.
+Пустое Compose-приложение `app.limpet` собирается командой `./gradlew assembleDebug`.
+Устанавливается на arm64-устройство с Android 11+ и показывает экран Material 3. Терминала ещё нет — это следующие фичи.
 
 Параметры: Gradle 9.9.3, AGP 9.5.3, Kotlin 2.5.0, Compose BOM 2026.12.00, JDK 21,
 `minSdk 30`, `targetSdk 28` (временно, до этапа 3), `compileSdk 36`, ABI `arm64-v8a`.
@@ -14,7 +14,7 @@ Material 3. Терминала ещё нет — это следующие фи�
 ## Шаги
 Каждый шаг — один коммит. После шага проект собирается и ничего не сломано.
 
-- [ ] 1. Gradle wrapper, `settings.gradle.kts`, корневой `build.gradle.kts`, `gradle.properties`,
+- [x] 1. Gradle wrapper, `settings.gradle.kts`, корневой `build.gradle.kts`, `gradle.properties`,
   каталог версий `gradle/libs.versions.toml` — проверка: `./gradlew help` проходит
 - [ ] 2. Модуль `app`: Android-приложение `app.limpet` (minSdk 30, targetSdk 28, arm64-v8a),
   манифест и пустая Activity без Compose — проверка: `./gradlew assembleDebug` даёт APK
