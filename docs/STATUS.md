@@ -22,7 +22,7 @@
 - [x] Перенести terminal-emulator, terminal-view и JNI `termux.c` (`docs/features/02-terminal-libraries.md`)
 - [x] TerminalView в Compose через AndroidView (`docs/features/03-first-shell-session.md`)
 - [x] TerminalSession с `/system/bin/sh`, TerminalSessionClient, TerminalViewClient (поворот экрана сессия переживает)
-- [ ] Foreground-сервис, держащий сессии
+- [x] Foreground-сервис, держащий сессии (`docs/features/04-session-service.md`; сессия переживает уход в фон и `am kill`)
 - [ ] Экранная клавиатура и ряд Esc/Ctrl/Tab/стрелки
 - [ ] Несколько сессий и переключение
 
