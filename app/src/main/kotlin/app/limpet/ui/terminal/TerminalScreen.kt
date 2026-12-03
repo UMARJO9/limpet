@@ -1,12 +1,17 @@
 package app.limpet.ui.terminal
 
+import android.view.KeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -16,6 +21,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import app.limpet.session.SessionHolder
 import app.limpet.session.SessionUiListener
+import app.limpet.ui.keys.ExtraKey
+import app.limpet.ui.keys.ExtraKeysBar
 import com.termux.terminal.TerminalSession
 import com.termux.terminal.TextStyle
 import com.termux.view.TerminalView
@@ -25,48 +32,69 @@ private const val DEFAULT_TEXT_SIZE_SP = 12
 private const val MIN_TEXT_SIZE_SP = 6
 private const val MAX_TEXT_SIZE_SP = 42
 
-/** Full-screen terminal showing the current session of [holder]. */
+/** Full-screen terminal showing the current session of [holder], with the extra keys below it. */
 @Composable
 fun TerminalScreen(holder: SessionHolder, modifier: Modifier = Modifier) {
     var textSizeSp by rememberSaveable { mutableIntStateOf(DEFAULT_TEXT_SIZE_SP) }
     val density = LocalDensity.current
     fun textSizePx(sizeSp: Int): Int = with(density) { sizeSp.sp.roundToPx() }
+    val terminalView = remember { mutableStateOf<TerminalView?>(null) }
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black),
     ) {
-        AndroidView(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeDrawingPadding(),
-            factory = { context ->
-                TerminalView(context, null).apply {
-                    isFocusable = true
-                    isFocusableInTouchMode = true
-                    // Key input (a hardware keyboard) leaves touch mode, and Android would then
-                    // draw its grey focus highlight over the whole terminal.
-                    defaultFocusHighlightEnabled = false
-                    setTerminalViewClient(
-                        ViewClient(
-                            view = this,
-                            onTextSizeStep = { step ->
-                                textSizeSp = (textSizeSp + step).coerceIn(MIN_TEXT_SIZE_SP, MAX_TEXT_SIZE_SP)
-                                setTextSize(textSizePx(textSizeSp))
-                            },
-                            onEmulatorSet = { syncBackgroundWithEmulator() },
-                            onRestartRequested = { attachSession(holder.restart()) },
-                        ),
-                    )
-                    setTextSize(textSizePx(textSizeSp))
-                    holder.client.uiListener = ViewUpdater(this)
-                    attachSession(holder.currentOrNew())
-                    requestFocus()
-                }
-            },
-            onRelease = { holder.client.uiListener = null },
-        )
+        Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+            AndroidView(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                factory = { context ->
+                    TerminalView(context, null).apply {
+                        isFocusable = true
+                        isFocusableInTouchMode = true
+                        // Key input (a hardware keyboard) leaves touch mode, and Android would then
+                        // draw its grey focus highlight over the whole terminal.
+                        defaultFocusHighlightEnabled = false
+                        setTerminalViewClient(
+                            ViewClient(
+                                view = this,
+                                onTextSizeStep = { step ->
+                                    textSizeSp = (textSizeSp + step).coerceIn(MIN_TEXT_SIZE_SP, MAX_TEXT_SIZE_SP)
+                                    setTextSize(textSizePx(textSizeSp))
+                                },
+                                onEmulatorSet = { syncBackgroundWithEmulator() },
+                                onRestartRequested = { attachSession(holder.restart()) },
+                            ),
+                        )
+                        setTextSize(textSizePx(textSizeSp))
+                        holder.client.uiListener = ViewUpdater(this)
+                        attachSession(holder.currentOrNew())
+                        requestFocus()
+                        terminalView.value = this
+                    }
+                },
+                onRelease = {
+                    holder.client.uiListener = null
+                    terminalView.value = null
+                },
+            )
+            ExtraKeysBar(onKey = { key -> terminalView.value?.sendExtraKey(key) })
+        }
+    }
+}
+
+/** Types a key of the extra keys row into the terminal. */
+private fun TerminalView.sendExtraKey(key: ExtraKey) {
+    when (key) {
+        is ExtraKey.Code -> {
+            onKeyDown(key.keyCode, KeyEvent(KeyEvent.ACTION_DOWN, key.keyCode))
+            onKeyUp(key.keyCode, KeyEvent(KeyEvent.ACTION_UP, key.keyCode))
+        }
+        is ExtraKey.Text ->
+            inputCodePoint(TerminalView.KEY_EVENT_SOURCE_VIRTUAL_KEYBOARD, key.char.code, false, false)
+        is ExtraKey.Toggle -> Unit
     }
 }
 
