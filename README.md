@@ -52,7 +52,21 @@ After phase 3 the project gets a go/no-go review: if a usable shell with package
 
 ## Building
 
-Build instructions will be added together with the first code in phase 1.
+The app is an early skeleton: it builds and shows a placeholder screen, but there is no terminal yet.
+
+Requirements:
+
+- JDK 17 or newer (the JDK bundled with Android Studio works)
+- Android SDK with the `android-37.2` platform: `sdkmanager "platforms;android-37.2"`
+- `ANDROID_HOME` set to the SDK path, or `sdk.dir` in a `local.properties` file
+
+```sh
+./gradlew assembleDebug            # app/build/outputs/apk/debug/app-debug.apk
+./gradlew lint testDebugUnitTest   # checks
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+The APK runs on arm64 devices with Android 11 or newer.
 
 ## Contributing
 
