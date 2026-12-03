@@ -1,0 +1,39 @@
+# Фича: сборка bootstrap под app.limpet
+
+- Этап: 2 (свой bootstrap, targetSdk 28)
+- Статус: в работе
+- Ветка: dev (в обоих репозиториях)
+
+## Цель
+В форке termux-packages (`UMARJO9/termux-packages`, локально `Documents/limpet-packages`) имя
+пакета заменено на `app.limpet`, и GitHub Actions собирает из исходников bootstrap-архив для
+aarch64: bash, coreutils, apt, dpkg и их зависимости под префикс
+`/data/data/app.limpet/files/usr`. Архив и лог сборки — артефакты запуска.
+
+Установщик архива в приложении — следующая фича.
+
+## Ответ на открытый вопрос этапа 2: флаг `--android10`
+Не нужен. В `scripts/build-bootstraps.sh` (коммит upstream `5cb94748`) флаг описан как «bootstrap
+archives for Android 10+ for apk packaging system»: при нём в архив не попадают `apt` и метаданные
+`dpkg` (`var/lib/dpkg/*`), а вместо `command-not-found` добавляется `proot` (строки 24, 174, 298,
+408–433). Limpet ставит пакеты через apt, а запуск под W^X решает через системный линкер (этап 3),
+поэтому собираем без флага.
+
+## Шаги
+Каждый шаг — один коммит (в репозитории, указанном в скобках). После шага всё собирается.
+
+- [ ] 1. (форк) `TERMUX_APP__PACKAGE_NAME="app.limpet"` в `scripts/properties.sh` и аудит остальных
+  упоминаний `com.termux` в `scripts/` — проверка: `scripts/properties.sh` проходит свои проверки
+  путей, `TERMUX__PREFIX` = `/data/data/app.limpet/files/usr`
+- [ ] 2. (форк) Workflow «Limpet bootstrap»: по запуску вручную и по push в `dev` собирает
+  `build-bootstraps.sh --architectures aarch64` в Docker-образе Termux, лог в файл, архив и лог —
+  артефакты; workflow upstream в форке отключены — проверка: workflow запускается
+- [ ] 3. (форк) Довести сборку до зелёной: разобрать ошибки по логу, минимальные исправления — проверка:
+  запуск зелёный, в артефактах `bootstrap-aarch64.zip`
+- [ ] 4. (Limpet) Разбор архива: состав, размер, `SYMLINKS.txt`, префикс внутри бинарников —
+  проверка: в `bin/bash` и `bin/apt` зашит `/data/data/app.limpet/files/usr`, нет `com.termux`
+
+## Заметки
+- Локально Docker нет, сборка — только в GitHub Actions (решение владельца).
+- Сборка из исходников идёт долго; лимит одного запуска Actions — 6 часов. Если не уложимся —
+  разбить на шаги (сначала пакеты, потом архив) с кэшем.
