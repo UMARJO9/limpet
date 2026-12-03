@@ -16,7 +16,7 @@
 
 ## 1. Каркас терминала
 Критерий: `ls /system/bin` работает, сессия переживает поворот экрана и уход в фон.
-- [x] Gradle-проект: Kotlin, Compose, Material 3, один модуль app (`docs/features/01-gradle-skeleton.md`; проверка на устройстве ещё впереди)
+- [x] Gradle-проект: Kotlin, Compose, Material 3, один модуль app (`docs/features/01-gradle-skeleton.md`, проверено на Android 17)
 - [ ] Перенести terminal-emulator, terminal-view и JNI `termux.c` (запись в `docs/UPSTREAM.md`)
 - [ ] TerminalView в Compose через AndroidView
 - [ ] TerminalSession с `/system/bin/sh`, TerminalSessionClient, TerminalViewClient
