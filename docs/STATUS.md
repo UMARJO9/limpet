@@ -1,0 +1,49 @@
+# Статус этапов
+
+Отметки: `[x]` готово, `[ ]` не сделано, `[~]` в работе, `[!]` заблокировано (причина в строке).
+Текущий этап помечен **(в работе)**.
+
+## 0. Подготовка (в работе)
+Критерий: CI собирает debug APK на каждый push.
+- [x] README с целями, нон-целями и roadmap
+- [x] План переведён в `docs/plan.md`, решения оформлены в `docs/decisions/`
+- [~] Проверить имя limpet: GitHub-организация, Google Play, домен — `github.com/limpet` занят пользователем; репозиторий пока в личном аккаунте UMARJO9
+- [x] Зафиксировать решения: имя пакета, лицензия, минимальный Android (ADR 0001–0003)
+- [x] git-репозиторий, LICENSE (GPL-3.0-only), .gitignore
+- [~] Репозиторий приложения: github.com/UMARJO9/limpet. Осталось: организация (по желанию) и форк termux-packages
+- [ ] GitHub Actions: debug APK на каждый push
+- [ ] Обзор ReTerminal, NeoTTY, Z2Term: что сделано, чего не повторять
+
+## 1. Каркас терминала
+Критерий: `ls /system/bin` работает, сессия переживает поворот экрана и уход в фон.
+- [ ] Gradle-проект: Kotlin, Compose, Material 3, один модуль app
+- [ ] Перенести terminal-emulator, terminal-view и JNI `termux.c` (запись в `docs/UPSTREAM.md`)
+- [ ] TerminalView в Compose через AndroidView
+- [ ] TerminalSession с `/system/bin/sh`, TerminalSessionClient, TerminalViewClient
+- [ ] Foreground-сервис, держащий сессии
+- [ ] Экранная клавиатура и ряд Esc/Ctrl/Tab/стрелки
+- [ ] Несколько сессий и переключение
+
+## 2. Свой bootstrap (targetSdk 28)
+Критерий: `bash` и `apt --version` запускаются в приложении.
+- [ ] Форк termux-packages, `TERMUX_APP__PACKAGE_NAME="app.limpet"`
+- [ ] Выяснить, что делает `--android10` и нужен ли он для linker-режима
+- [ ] Сборка bootstrap aarch64 (лог в файл)
+- [ ] Установщик bootstrap в приложении (распаковка, симлинки, права)
+- [ ] Окружение сессии: PREFIX, HOME, PATH, TMPDIR, LD_PRELOAD
+
+## 3. Современный targetSdk
+Критерий: bash, apt и скрипты с shebang работают на двух физических устройствах.
+- [ ] Поднять targetSdk
+- [ ] termux-exec в режиме system linker
+- [ ] Login shell через linker64
+- [ ] Чек-лист: shebang, `apt install`, postinst dpkg, `/proc/self/exe`
+- [ ] Два устройства, разные версии Android 11–16
+- [ ] Сломанные пакеты — по issue на каждый
+
+## GO / NO-GO после этапа 3
+- [ ] Решение записано в `docs/decisions/`
+
+## 4. Репозиторий пакетов
+## 5. Фичи
+## 6. Релиз
